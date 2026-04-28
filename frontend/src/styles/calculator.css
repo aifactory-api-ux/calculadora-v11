@@ -1,0 +1,193 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+  background-color: #f5f5f5;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+#root {
+  width: 100%;
+  max-width: 400px;
+}
+
+.app {
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  padding: 24px;
+  width: 100%;
+}
+
+h1 {
+  text-align: center;
+  color: #333;
+  margin-bottom: 24px;
+  font-size: 24px;
+}
+
+.calculator {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.display {
+  background: #f0f0f0;
+  border-radius: 8px;
+  padding: 16px;
+  text-align: right;
+  font-size: 24px;
+  font-weight: bold;
+}
+
+.display-row {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 8px;
+}
+
+.operation-symbol {
+  color: #666;
+  font-size: 20px;
+}
+
+.input-group {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.input-group label {
+  font-size: 14px;
+  color: #666;
+}
+
+.input-group input {
+  padding: 12px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  font-size: 16px;
+}
+
+.keypad {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.keypad-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.keypad-row button {
+  padding: 16px;
+  border: none;
+  border-radius: 8px;
+  background: #e0e0e0;
+  font-size: 18px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.keypad-row button:hover:not(:disabled) {
+  background: #d0d0d0;
+}
+
+.keypad-row button:active:not(:disabled) {
+  background: #c0c0c0;
+}
+
+.operations {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.operations button {
+  padding: 16px;
+  border: none;
+  border-radius: 8px;
+  font-size: 20px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.operations button:not(.equals) {
+  background: #f0f0f0;
+}
+
+.operations button:not(.equals):hover:not(:disabled) {
+  background: #e0e0e0;
+}
+
+.operations button.active {
+  background: #007bff;
+  color: white;
+}
+
+.operations button.equals {
+  background: #28a745;
+  color: white;
+}
+
+.operations button.equals:hover:not(:disabled) {
+  background: #218838;
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.result {
+  margin-top: 16px;
+  padding: 16px;
+  border-radius: 8px;
+  text-align: center;
+  font-size: 18px;
+}
+
+.result-value {
+  color: #28a745;
+  font-weight: bold;
+}
+
+.error {
+  color: #dc3545;
+  font-weight: bold;
+}
+
+.placeholder {
+  color: #999;
+}
+
+@media (max-width: 480px) {
+  .app {
+    padding: 16px;
+  }
+
+  .display {
+    font-size: 20px;
+    padding: 12px;
+  }
+
+  .keypad-row button,
+  .operations button {
+    padding: 12px;
+    font-size: 16px;
+  }
+}

@@ -1,0 +1,55 @@
+# API_CONTRACT.md
+
+## Endpoints
+
+### 1. Calculate
+
+| Method | Path            | Auth Required | Request Body Schema                                                                 | Response Schema                                                                  | Status Codes Returned |
+|--------|-----------------|--------------|-------------------------------------------------------------------------------------|----------------------------------------------------------------------------------|----------------------|
+| POST   | /api/calculate  | No           | **CalculationRequest**<br>- operand1: number (required)<br>- operand2: number (required)<br>- operation: 'add' \| 'subtract' (required) | **CalculationResponse**<br>- result: number (required)<br>- error?: string (optional) | 200, 400             |
+
+#### Request Body Example
+
+```json
+{
+  "operand1": 5,
+  "operand2": 3,
+  "operation": "add"
+}
+```
+
+#### Successful Response Example (HTTP 200)
+
+```json
+{
+  "result": 8
+}
+```
+
+#### Error Response Example (HTTP 400)
+
+```json
+{
+  "result": 0,
+  "error": "Invalid operation"
+}
+```
+
+---
+
+## Schemas
+
+### CalculationRequest
+
+| Field     | Type                | Required |
+|-----------|---------------------|----------|
+| operand1  | number              | Yes      |
+| operand2  | number              | Yes      |
+| operation | 'add' \| 'subtract' | Yes      |
+
+### CalculationResponse
+
+| Field | Type   | Required |
+|-------|--------|----------|
+| result| number | Yes      |
+| error | string | No       |
